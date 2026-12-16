@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OHashId
+Comment=Hash identifier and offline dictionary cracker
+Exec=OHashId
+Icon=utilities-terminal
+Terminal=true
+Categories=Security;Utility;
+Keywords=hash;identifier;cracker;md5;sha;ntlm;hashcat;john;owlsec;
