@@ -19,9 +19,7 @@ identify · crack · salt · rules · benchmark · batch · wordlist · hashcat-
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY.** Only identify or crack hashes you own or are
-> explicitly permitted to assess — for password-policy review and recovery.
-> Never use OHashId against data you do not have explicit permission to test.
+> ⚠️ **AUTHORISED USE ONLY** — Only identify or crack hashes you own or are explicitly permitted to assess — for password-policy review and recovery. Never use OHashId against data you do not have explicit permission to test. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -59,6 +57,12 @@ password-policy check never needs a toolchain install.
 - **Wordlist tools** — generate from a pattern, combine, dedupe, statistics
 - Export cracked pairs → **TXT · CSV · JSON** with save chooser + clipboard copy
 - Interactive menu TUI and a full non-interactive CLI, `--selftest` known-answer tests
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
