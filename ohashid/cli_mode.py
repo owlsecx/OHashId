@@ -153,7 +153,7 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
         if args.json:
             return _emit(results_to_json([row]), args.output)
         if r.status == "cracked":
-            out = f"{h}:{r.password}"
+            out = f"{h}:[REDACTED]" if args.output else f"{h}:{r.password}"
             _emit(out, args.output)
             return 0
         if r.status == "unsupported":
@@ -206,7 +206,7 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
         if args.json:
             return _emit(results_to_json([row]), args.output)
         if r.status == "cracked":
-            _emit(f"{h}:{r.password}", args.output)
+            _emit(f"{h}:[REDACTED]" if args.output else f"{h}:{r.password}", args.output)
             return 0
         print(f"[-] not found ({r.tried:,} candidates tried)", file=sys.stderr)
         return 1

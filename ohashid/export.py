@@ -27,7 +27,7 @@ def results_to_txt(rows: List[Dict[str, Any]], title: str = "OHashId results") -
         user = r.get("user") or ""
         prefix = f"{user}:" if user else ""
         if r.get("status") == "cracked":
-            buf.write(f"{prefix}{r['hash']}:{r['password']}  [{r.get('algo','')}]\n")
+            buf.write(f"{prefix}{r['hash']}:[REDACTED]  [{r.get('algo','')}]\n")
         else:
             buf.write(f"{prefix}{r['hash']}  [{r.get('algo','')}] <{r.get('status')}>\n")
     return buf.getvalue()
@@ -38,7 +38,7 @@ def results_to_csv(rows: List[Dict[str, Any]]) -> str:
     w.writerow(["user", "hash", "algo", "status", "password"])
     for r in rows:
         w.writerow([r.get("user", ""), r.get("hash", ""), r.get("algo", ""),
-                    r.get("status", ""), r.get("password") or ""])
+                    r.get("status", ""), "[REDACTED]" if r.get("password") else ""])
     return buf.getvalue()
 
 def results_to_json(rows: List[Dict[str, Any]]) -> str:
@@ -49,7 +49,8 @@ def results_to_json(rows: List[Dict[str, Any]]) -> str:
         "generated": stamp(CONFIG.get("utc_timestamps", False)),
         "total": len(rows),
         "cracked": sum(1 for r in rows if r.get("status") == "cracked"),
-        "results": rows,
+        "results": [{**r, "password": "[REDACTED]"} if r.get("password") else r
+                    for r in rows],
     }
     return json.dumps(payload, indent=2, ensure_ascii=False)
 
