@@ -30,10 +30,11 @@ ALGO_INFO: Dict[str, str] = {
         "MD4 of the UTF-16LE password, used across Windows authentication. "
         "Unsalted and fast — a prime target for wordlist and rule attacks.",
     "lm":
-        "Legacy LAN Manager hash: password upper-cased, padded to 14 bytes, "
-        "split into two 7-byte DES keys. Extremely weak; identify only here.",
+        "See above — DES-based, upper-cased, 7-byte halves. Any password over "
+        "7 chars leaks its split, which is why LM is considered broken.",
     "mysql_old":
-        "Pre-4.1 MySQL OLD_PASSWORD(): a 64-bit custom hash, trivially weak.",
+        "MySQL323 OLD_PASSWORD(): a bespoke 64-bit hash from the 1990s, "
+        "reversible in seconds; never acceptable today.",
     "mysql_new":
         "MySQL 4.1+ PASSWORD() = SHA1(SHA1(password)), stored with a '*' "
         "prefix. Unsalted; double SHA-1 adds no real protection.",
@@ -77,12 +78,6 @@ ALGO_INFO: Dict[str, str] = {
     "ssha":
         "Salted SHA-1 in LDAP form {SSHA}base64(sha1(pass+salt)+salt). "
         "Identify only here.",
-    "lm":
-        "See above — DES-based, upper-cased, 7-byte halves. Any password over "
-        "7 chars leaks its split, which is why LM is considered broken.",
-    "mysql_old":
-        "MySQL323 OLD_PASSWORD(): a bespoke 64-bit hash from the 1990s, "
-        "reversible in seconds; never acceptable today.",
     "sm3":
         "Chinese national 256-bit cryptographic hash standard, structurally "
         "similar to SHA-256. Availability depends on the OpenSSL build.",
