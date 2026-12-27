@@ -9,6 +9,7 @@ from .colour_design_system import C, clear, color, no_color, pause, terminal_wid
 from .help_screen import show_help
 from .identity_constants import __website__
 from .interactive_modules import module_about, module_batch, module_benchmark, module_crack, module_identify, module_settings, module_wordlist
+from .extras import module_auto, module_strength
 from .reference_module import module_reference
 from .selftest_module import module_selftest
 from .ui_primitives import banner, err, warn
@@ -28,6 +29,8 @@ _MENU_ITEMS = [
     ("7", C.CYAN,    "Wordlist",   "generate / combine / dedupe / stats"),
     ("8", C.BLUE,    "Reference",  "hashcat / john mode mapping"),
     ("9", C.BLUE,    "Self-Test",  "run known-answer tests"),
+    ("0", C.GREEN,   "Auto",       "identify + crack + rate a file"),
+    ("T", C.CYAN,    "Strength",   "assess a password's strength"),
     ("S", C.YELLOW,  "Settings",   "configure OHashId"),
     ("A", C.YELLOW,  "About",      "algorithms & ethics"),
     ("?", C.BLUE,    "Help",       "command reference"),
@@ -44,6 +47,8 @@ _DISPATCH: Dict[str, Callable[[], None]] = {
     "7": module_wordlist,
     "8": module_reference,
     "9": module_selftest,
+    "0": module_auto,
+    "T": module_strength,
     "S": module_settings,
     "A": module_about,
     "?": show_help,

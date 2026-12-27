@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ohashid"
-version = "1.0"
+version = "2.0.0"
 description = "Hash identifier and offline dictionary cracker — ranked hash identification (hashcat -m / John format) across MD5, SHA-1/2/3, NTLM, MySQL, bcrypt, the crypt(3) families, LM, CRC-32, Django PBKDF2 and argon2, plus a dictionary cracker with salt support, a rule/mangling engine, built-in wordlist, benchmark, batch mode, wordlist tools and TXT/CSV/JSON export"
 readme = "README.md"
 requires-python = ">=3.8"

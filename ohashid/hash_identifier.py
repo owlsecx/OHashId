@@ -41,6 +41,26 @@ def identify(h: str) -> List[Candidate]:
     if not s:
         return cands
 
+    # ── Extended structural types (v2.0) ───────────────────────
+    if re.match(r"^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$", s):
+        cands.append(Candidate("jwt", 98, "JWT: three base64url segments, header starts 'eyJ'"))
+        return cands
+    if s.startswith("$scrypt$") or s.upper().startswith("SCRYPT:"):
+        cands.append(Candidate("scrypt", 97, "scrypt KDF payload"))
+        return cands
+    if re.match(r"^0x0200[0-9A-Fa-f]{136}$", s):
+        cands.append(Candidate("mssql2012", 97, "SQL Server 2012+ 0x0200 salted SHA-512"))
+        return cands
+    if re.match(r"^0x0100[0-9A-Fa-f]{88}$", s):
+        cands.append(Candidate("mssql2000", 96, "SQL Server 2000 0x0100 (upper+mixed SHA-1)"))
+        return cands
+    if re.match(r"^0x0100[0-9A-Fa-f]{48}$", s):
+        cands.append(Candidate("mssql2005", 96, "SQL Server 2005 0x0100 salted SHA-1"))
+        return cands
+    if re.match(r"^S:[0-9A-Fa-f]{60}$", s):
+        cands.append(Candidate("oracle11", 96, "Oracle 11g 'S:' SHA-1(pass+salt)+salt"))
+        return cands
+
     # ── Structural (prefix) formats first — highest confidence ──
     if re.match(r"^\$2[abxy]\$\d\d\$[./A-Za-z0-9]{53}$", s):
         cands.append(Candidate("bcrypt", 99, "bcrypt $2*$ structure, 53-char payload"))

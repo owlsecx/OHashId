@@ -98,6 +98,19 @@ ALGOS.update({
                        "md5(pass+user) with 'md5' prefix; identify only"),
     "juniper":    Algo("juniper",    "Juniper $9$", None, "juniper", False,
                        "reversible; identify only"),
+    # ── extended types (v2.0) ──────────────────────────────────
+    "jwt":        Algo("jwt",         "JWT (HS256/384/512)", "16500", "jwt", False,
+                       "JSON Web Token header.payload.signature; identify only"),
+    "scrypt":     Algo("scrypt",      "scrypt", "8900", "scrypt", False,
+                       "memory-hard KDF; identify only"),
+    "mssql2000":  Algo("mssql2000",   "MSSQL 2000 (0x0100)", "131", "mssql", False,
+                       "SQL Server 2000 salted SHA-1; identify only"),
+    "mssql2005":  Algo("mssql2005",   "MSSQL 2005 (0x0100)", "132", "mssql05", False,
+                       "SQL Server 2005 salted SHA-1; identify only"),
+    "mssql2012":  Algo("mssql2012",   "MSSQL 2012/2014 (0x0200)", "1731", "mssql12", False,
+                       "SQL Server 2012+ salted SHA-512; identify only"),
+    "oracle11":   Algo("oracle11",    "Oracle 11g (S:)", "112", "oracle11", False,
+                       "SHA-1(pass+salt); identify only"),
 })
 
 def algo_label(key: str) -> str:

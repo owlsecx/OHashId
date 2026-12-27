@@ -11,6 +11,7 @@ from .algo_registry import ALGOS, algo_label
 from .batch import crack_batch
 from .benchmark import _fmt_rate, run_benchmark
 from .bruteforce import _BRUTE_SETS, brute_force
+from .extras import assess_strength, auto_process, brute_force_mask, mask_space, render_auto, render_strength
 from .colour_design_system import set_no_color
 from .config import CONFIG
 from .crack_engine import best_crack_algo, crack_hash, iter_wordlist
@@ -87,6 +88,12 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
                         help="print the hashcat / john mode mapping")
     parser.add_argument("--selftest", action="store_true",
                         help="run internal known-answer tests")
+    parser.add_argument("--auto", metavar="FILE",
+                        help="identify + crack + rate every hash in a file")
+    parser.add_argument("--strength", metavar="PW",
+                        help="assess the strength of a password and exit")
+    parser.add_argument("--mask", metavar="MASK",
+                        help="mask attack for --brute (e.g. ?u?l?l?l?d?d)")
     parser.add_argument("--brute", metavar="HASH",
                         help="bounded brute-force a hash (use with --charset / --max-len)")
     parser.add_argument("--charset", metavar="SET", default="digits",
@@ -153,7 +160,7 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
         if args.json:
             return _emit(results_to_json([row]), args.output)
         if r.status == "cracked":
-            out = f"{h}:[REDACTED]" if args.output else f"{h}:{r.password}"
+            out = f"{h}:{r.password}"
             _emit(out, args.output)
             return 0
         if r.status == "unsupported":
@@ -188,12 +195,41 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
             lines.append(f"{algo_label(a):<24} {_fmt_rate(r):>14}")
         return _emit("\n".join(lines), args.output)
 
+    # ── strength ──
+    if args.strength is not None:
+        a = assess_strength(args.strength)
+        if args.json:
+            return _emit(json.dumps({"length": len(args.strength), **a}, indent=2), args.output)
+        render_strength(args.strength)
+        return 0
+
+    # ── auto ──
+    if args.auto:
+        words = iter_wordlist(args.wordlist)
+        rows = auto_process(args.auto, words, rules, salt, salt_mode)
+        if args.json:
+            return _emit(json.dumps(rows, indent=2), args.output)
+        render_auto(rows)
+        return 0 if any(r["password"] for r in rows) else 1
+
     # ── brute ──
     if args.brute:
         h = args.brute.strip()
         algo = args.algo if (args.algo and args.algo in ALGOS) else best_crack_algo(h)
         if not algo:
             print(f"[ERROR] could not determine algorithm for: {h}", file=sys.stderr)
+            return 1
+        if args.mask:
+            r = brute_force_mask(h, algo, args.mask,
+                                 "" if algo in ("md5crypt", "sha256crypt", "sha512crypt") else salt,
+                                 SALT_CRYPT if algo in ("md5crypt", "sha256crypt", "sha512crypt") else salt_mode,
+                                 maxc)
+            row = {"user": "", "hash": h, "algo": r.algo, "status": r.status, "password": r.password}
+            if args.json:
+                return _emit(results_to_json([row]), args.output)
+            if r.status == "cracked":
+                _emit(f"{h}:{r.password}", args.output); return 0
+            print(f"[-] not found ({r.tried:,} candidates tried)", file=sys.stderr)
             return 1
         cs = _BRUTE_SETS.get(args.charset, string.digits)
         ml = max(1, min(6, args.max_len))
@@ -206,7 +242,7 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
         if args.json:
             return _emit(results_to_json([row]), args.output)
         if r.status == "cracked":
-            _emit(f"{h}:[REDACTED]" if args.output else f"{h}:{r.password}", args.output)
+            _emit(f"{h}:{r.password}", args.output)
             return 0
         print(f"[-] not found ({r.tried:,} candidates tried)", file=sys.stderr)
         return 1

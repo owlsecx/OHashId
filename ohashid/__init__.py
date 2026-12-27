@@ -7,7 +7,7 @@
 # a built-in starter wordlist, benchmark, batch mode, wordlist tools and
 # TXT / CSV / JSON export round it out. Standard library only.
 
-__version__ = "1.0"
+__version__ = "2.0.0"
 __author__  = "khaled.s.haddad"
 __website__ = "owlsec.org"
 __license__ = "GPL-3.0"

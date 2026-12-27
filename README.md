@@ -8,18 +8,16 @@ identify · crack · salt · rules · benchmark · batch · wordlist · hashcat-
   <img src="https://img.shields.io/badge/Category-OCrack-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OCrack"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
-<p align="center">
-  <a href="https://github.com/owlsecx/OHashId/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
-  <a href="https://owlsec.org"><b>owlsec.org</b></a>
-</p>
+<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Only identify or crack hashes you own or are explicitly permitted to assess — for password-policy review and recovery. Never use OHashId against data you do not have explicit permission to test. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY.** Only identify or crack hashes you own or are
+> explicitly permitted to assess — for password-policy review and recovery.
+> Never use OHashId against data you do not have explicit permission to test.
 
 ## 📌 Overview
 
@@ -56,13 +54,11 @@ password-policy check never needs a toolchain install.
 - **Batch** — a file of hashes (`hash` or `user:hash`) with a cracked/uncracked summary
 - **Wordlist tools** — generate from a pattern, combine, dedupe, statistics
 - Export cracked pairs → **TXT · CSV · JSON** with save chooser + clipboard copy
+- **Auto mode** — identify + crack + rate every hash in a file in one pass (`--auto`)
+- **Strength assessment** — score a password with a crack-time estimate (`--strength`)
+- **Mask brute-force** — Hashcat-style mask attack for `--brute` (`--mask ?u?l?l?d?d`)
+- **Extra hash types** identified — JWT (HS256), scrypt, MSSQL 2000/2005/2012 and Oracle 11g
 - Interactive menu TUI and a full non-interactive CLI, `--selftest` known-answer tests
-
-## ⚙️ Requirements
-
-- **Linux**
-- Prebuilt binary: nothing else needed
-- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
@@ -82,6 +78,9 @@ OHashId --crack 5f4dcc3b5aa765d61d8327deb882cf99      # identify + crack
 OHashId --crack HASH --type sha256 --wordlist rockyou.txt --rules all
 OHashId --crack HASH --salt deadbeef --salt-mode suffix --type sha1
 OHashId --batch hashes.txt --json -o cracked.json     # batch crack
+OHashId --auto hashes.txt                             # identify + crack + rate each
+OHashId --strength 'Tr0ub4dour&3'                     # password strength + crack time
+OHashId --brute HASH --mask '?u?l?l?l?d?d'            # mask brute-force
 OHashId --benchmark                                   # hashes/sec per algorithm
 ```
 
