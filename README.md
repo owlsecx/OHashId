@@ -8,10 +8,14 @@ identify · crack · salt · rules · benchmark · batch · wordlist · hashcat-
   <img src="https://img.shields.io/badge/Category-OCrack-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OCrack"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
   <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
-<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
+<p align="center">
+  <a href="https://github.com/owlsecx/OHashId/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
@@ -59,6 +63,12 @@ password-policy check never needs a toolchain install.
 - **Mask brute-force** — Hashcat-style mask attack for `--brute` (`--mask ?u?l?l?d?d`)
 - **Extra hash types** identified — JWT (HS256), scrypt, MSSQL 2000/2005/2012 and Oracle 11g
 - Interactive menu TUI and a full non-interactive CLI, `--selftest` known-answer tests
+
+## ⚙️ Requirements
+
+- **OS:** Linux (Debian / Owl OS / Ubuntu / Kali / Arch)
+- **Python:** 3.8+
+- **Optional / third-party Python packages:** `crypt`
 
 ## 📥 Install
 
