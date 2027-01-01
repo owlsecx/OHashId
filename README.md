@@ -68,7 +68,7 @@ password-policy check never needs a toolchain install.
 
 - **OS:** Linux (Debian / Owl OS / Ubuntu / Kali / Arch)
 - **Python:** 3.8+
-- **Optional / third-party Python packages:** `crypt`
+- **Optional / third-party Python packages:** none (standard library only)
 
 ## 📥 Install
 
